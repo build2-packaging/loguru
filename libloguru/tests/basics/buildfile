@@ -1,0 +1,3 @@
+import libs = libloguru%lib{loguru}
+
+exe{driver}: {hxx ixx txx cxx}{**} $libs testscript{**}
