@@ -1,6 +1,5 @@
 intf_libs = # Interface dependencies.
 impl_libs = # Implementation dependencies.
-#import xxxx_libs += libhello%lib{hello}
 
 lib{loguru}: {hxx ixx txx cxx}{**} $impl_libs $intf_libs
 
@@ -8,19 +7,38 @@ lib{loguru}: {hxx ixx txx cxx}{**} $impl_libs $intf_libs
 #
 cxx.poptions =+ "-I$out_root" "-I$src_root"
 
-#obja{*}: cxx.poptions += -DLOGURU_STATIC_BUILD
-#objs{*}: cxx.poptions += -DLOGURU_SHARED_BUILD
+# Threads are used on all platforms and dladdr() for stack traces on Linux
+# (glibc).
+#
+if ($cxx.target.system != 'win32-msvc')
+  cxx.libs += -pthread
+
+if ($cxx.target.class == 'linux')
+  cxx.libs += -ldl
+
+# Use upstream's LOGURU_EXPORT hook (empty by default) to export symbols from
+# the DLL: define it as dllexport when compiling the shared library's object
+# files (objs{}) and as dllimport for the shared library's consumers (libs{},
+# see below). Nothing is defined for the static library. Note that the values
+# are single-quoted since parentheses inside double quotes are evaluated.
+#
+if ($cxx.target.class == 'windows')
+  objs{*}: cxx.poptions += '-DLOGURU_EXPORT=__declspec(dllexport)'
 
 # Export options.
 #
+# Support both the <loguru.hpp> (upstream documented) and <loguru/loguru.hpp>
+# inclusion styles.
+#
 lib{loguru}:
 {
-  cxx.export.poptions = "-I$out_root" "-I$src_root"
-  cxx.export.libs = $intf_libs
+  cxx.export.poptions   = "-I$out_root" "-I$src_root" "-I$out_base" "-I$src_base"
+  cxx.export.libs       = $intf_libs
+  cxx.pkgconfig.include = include/ include/loguru/
 }
 
-#liba{loguru}: cxx.export.poptions += -DLOGURU_STATIC
-#libs{loguru}: cxx.export.poptions += -DLOGURU_SHARED
+if ($cxx.target.class == 'windows')
+  libs{loguru}: cxx.export.poptions += '-DLOGURU_EXPORT=__declspec(dllimport)'
 
 # For pre-releases use the complete version to make sure they cannot
 # be used in place of another pre-release or the final version. See
