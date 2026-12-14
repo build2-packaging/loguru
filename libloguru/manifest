@@ -19,3 +19,4 @@ depends: * build2 >= 0.18.0
 depends: * bpkg >= 0.18.0
 depends: fmt [11.0.0 13.0.0) ? ($config.libloguru.fmt)
 requires: c++11
+fmt-build-config: config.libloguru.fmt=true ; Use fmtlib for formatting.
