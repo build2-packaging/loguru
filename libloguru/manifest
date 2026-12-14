@@ -1,15 +1,20 @@
 : 1
 name: libloguru
-version: 0.1.0-a.0.z
+version: 2.2.0-a.0.z
 language: c++
-project: build2-loguru
-summary: Loguru: a lightweight and flexible C++ logging library
+project: loguru
+summary: Logging C++ library
 license: Unlicense ; The Unlicense (public domain).
+topics: logging, logger
+keywords: log printf stream verbosity glog
 description-file: README.md
 package-description-file: PACKAGE-README.md
-url: https://example.org/upstream
-email: upstream@example.org
-package-url: https://github.com/build2-packaging/build2-loguru
+url: https://github.com/emilk/loguru
+doc-url: https://emilk.github.io/loguru/index.html
+src-url: https://github.com/emilk/loguru
+email: emil.ernerfeldt@gmail.com
+package-url: https://github.com/build2-packaging/loguru
 package-email: packaging@build2.org ; Mailing list.
 depends: * build2 >= 0.18.0
 depends: * bpkg >= 0.18.0
+requires: c++11
