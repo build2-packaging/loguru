@@ -1,34 +1,47 @@
-#include <sstream>
-#include <stdexcept>
-
+#include <loguru.hpp>
 #include <loguru/loguru.hpp>
+
+#include <string>
 
 #undef NDEBUG
 #include <cassert>
 
+static void
+callback (void* user_data, const loguru::Message& m)
+{
+  *static_cast<std::string*> (user_data) = m.message;
+}
+
 int main ()
 {
   using namespace std;
-  using namespace loguru;
 
-  // Basics.
+  // Formatting.
   //
   {
-    ostringstream o;
-    say_hello (o, "World");
-    assert (o.str () == "Hello, World!\n");
+    loguru::Text t (loguru::textprintf ("%s, %d", "hello", 42));
+    assert (t.c_str () == string ("hello, 42"));
   }
 
-  // Empty name.
+  // Path utilities.
   //
-  try
+  assert (loguru::filename ("dir/file.cpp") == string ("file.cpp"));
+
+  // Logging to a callback.
+  //
   {
-    ostringstream o;
-    say_hello (o, "");
-    assert (false);
-  }
-  catch (const invalid_argument& e)
-  {
-    assert (e.what () == string ("empty name"));
+    loguru::g_stderr_verbosity = loguru::Verbosity_OFF;
+
+    string s;
+    loguru::add_callback ("test", &callback, &s, loguru::Verbosity_INFO);
+
+    LOG_F (INFO, "value: %d", 123);
+    assert (s == "value: 123");
+
+    s.clear ();
+    LOG_F (1, "filtered");
+    assert (s.empty ());
+
+    assert (loguru::remove_callback ("test"));
   }
 }
