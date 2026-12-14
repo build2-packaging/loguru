@@ -1,3 +1,7 @@
 import libs = libloguru%lib{loguru}
 
 exe{driver}: {hxx ixx txx cxx}{**} $libs testscript{**}
+
+# Opt in to the stream logging API.
+#
+cxx.poptions += -DLOGURU_WITH_STREAMS=1

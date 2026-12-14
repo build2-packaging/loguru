@@ -19,7 +19,7 @@ int main ()
   // Formatting.
   //
   {
-    loguru::Text t (loguru::textprintf ("%s, %d", "hello", 42));
+    loguru::Text t (loguru::textprintf (LOGURU_FMT (s) ", " LOGURU_FMT (d), "hello", 42));
     assert (t.c_str () == string ("hello, 42"));
   }
 
@@ -35,12 +35,17 @@ int main ()
     string s;
     loguru::add_callback ("test", &callback, &s, loguru::Verbosity_INFO);
 
-    LOG_F (INFO, "value: %d", 123);
+    LOG_F (INFO, "value: " LOGURU_FMT (d), 123);
     assert (s == "value: 123");
 
     s.clear ();
     LOG_F (1, "filtered");
     assert (s.empty ());
+
+#if LOGURU_WITH_STREAMS
+    LOG_S (INFO) << "value: " << 456;
+    assert (s == "value: 456");
+#endif
 
     assert (loguru::remove_callback ("test"));
   }
