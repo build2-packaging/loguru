@@ -28,10 +28,18 @@ Both the upstream-documented and the prefixed inclusion forms work:
 #include <loguru/loguru.hpp>
 ```
 
-The library is built with the upstream defaults. In particular, the
-`std::ostream`-style logging (`LOGURU_WITH_STREAMS`) and `fmtlib` support
-(`LOGURU_USE_FMTLIB`) are disabled and enabling them in the consuming code
-is not supported.
+By default, the library is built with stream logging support, but the stream
+logging API (`LOG_S`, etc) is only declared if `LOGURU_WITH_STREAMS` is
+defined before including the header:
+
+```
+#define LOGURU_WITH_STREAMS 1
+#include <loguru.hpp>
+```
+
+Note that when using the stream logging API with the DLL, MSVC issues the
+harmless warning C4251 about the `std::ostringstream` member of the exported
+stream logger classes.
 
 
 ## Importable targets
@@ -47,4 +55,36 @@ The compiled `loguru` library.
 
 ## Configuration variables
 
-This package provides no configuration variables.
+This package provides the following configuration variables:
+
+```
+[bool] config.libloguru.streams ?= [null]
+```
+
+Stream logging support (`LOGURU_WITH_STREAMS`). If unspecified, the support is
+built in and consumers opt in by defining `LOGURU_WITH_STREAMS` (see above).
+If `true`, `LOGURU_WITH_STREAMS` is also exported. If `false`, the support
+is not built in.
+
+```
+[bool] config.libloguru.fmt ?= false
+```
+
+If `true`, use `fmtlib` for formatting (`LOGURU_USE_FMTLIB`). This changes the
+format string syntax of the printf-style logging macros (`LOG_F`, etc) from
+`printf` to `fmtlib` (`LOG_F(INFO, "{}", x)`) and adds a dependency on the
+`fmt` package.
+
+```
+[bool] config.libloguru.locale ?= false
+```
+
+If `true`, use the environment's locale when parsing the verbosity command
+line flag (`LOGURU_USE_LOCALE`).
+
+```
+[bool] config.libloguru.fileabs ?= false
+```
+
+If `true`, reopen the log files if they are moved or deleted
+(`LOGURU_WITH_FILEABS`).
