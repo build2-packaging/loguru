@@ -29,3 +29,9 @@ config [bool] config.libloguru.locale ?= false
 # Reopen the log files if they are moved or deleted (LOGURU_WITH_FILEABS).
 #
 config [bool] config.libloguru.fileabs ?= false
+
+# Use fmtlib for formatting (LOGURU_USE_FMTLIB). Note that this changes the
+# format string syntax of the printf-style logging macros (LOG_F, etc) to that
+# of fmtlib.
+#
+config [bool] config.libloguru.fmt ?= false

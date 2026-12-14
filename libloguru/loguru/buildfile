@@ -1,6 +1,9 @@
 intf_libs = # Interface dependencies.
 impl_libs = # Implementation dependencies.
 
+if $config.libloguru.fmt
+  import intf_libs += fmt%lib{fmt}
+
 lib{loguru}: {hxx ixx txx cxx}{**} $impl_libs $intf_libs
 
 # Build options.
@@ -25,6 +28,9 @@ if $config.libloguru.locale
 if $config.libloguru.fileabs
   cxx.poptions += -DLOGURU_WITH_FILEABS=1
 
+if $config.libloguru.fmt
+  cxx.poptions += -DLOGURU_USE_FMTLIB=1
+
 # Use upstream's LOGURU_EXPORT hook (empty by default) to export symbols from
 # the DLL: define it as dllexport when compiling the shared library's object
 # files (objs{}) and as dllimport for the shared library's consumers (libs{},
@@ -48,6 +54,9 @@ lib{loguru}:
 
 if ($config.libloguru.streams == true)
   lib{loguru}: cxx.export.poptions += -DLOGURU_WITH_STREAMS=1
+
+if $config.libloguru.fmt
+  lib{loguru}: cxx.export.poptions += -DLOGURU_USE_FMTLIB=1
 
 if ($cxx.target.class == 'windows')
   libs{loguru}: cxx.export.poptions += '-DLOGURU_EXPORT=__declspec(dllimport)'
