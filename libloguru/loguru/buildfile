@@ -16,6 +16,15 @@ if ($cxx.target.system != 'win32-msvc')
 if ($cxx.target.class == 'linux')
   cxx.libs += -ldl
 
+if ($config.libloguru.streams != false)
+  cxx.poptions += -DLOGURU_WITH_STREAMS=1
+
+if $config.libloguru.locale
+  cxx.poptions += -DLOGURU_USE_LOCALE=1
+
+if $config.libloguru.fileabs
+  cxx.poptions += -DLOGURU_WITH_FILEABS=1
+
 # Use upstream's LOGURU_EXPORT hook (empty by default) to export symbols from
 # the DLL: define it as dllexport when compiling the shared library's object
 # files (objs{}) and as dllimport for the shared library's consumers (libs{},
@@ -36,6 +45,9 @@ lib{loguru}:
   cxx.export.libs       = $intf_libs
   cxx.pkgconfig.include = include/ include/loguru/
 }
+
+if ($config.libloguru.streams == true)
+  lib{loguru}: cxx.export.poptions += -DLOGURU_WITH_STREAMS=1
 
 if ($cxx.target.class == 'windows')
   libs{loguru}: cxx.export.poptions += '-DLOGURU_EXPORT=__declspec(dllimport)'

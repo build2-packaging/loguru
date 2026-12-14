@@ -14,3 +14,18 @@ cxx{*}: extension = cpp
 # The test target for cross-testing (running tests under Wine, etc).
 #
 test.target = $cxx.target
+
+# Stream logging (LOGURU_WITH_STREAMS). If unspecified, the support is built
+# in but consumers have to opt in by defining LOGURU_WITH_STREAMS. If true,
+# LOGURU_WITH_STREAMS is also exported. If false, the support is not built in.
+#
+config [bool] config.libloguru.streams ?= [null]
+
+# Use the environment's locale when parsing the verbosity command line flag
+# (LOGURU_USE_LOCALE).
+#
+config [bool] config.libloguru.locale ?= false
+
+# Reopen the log files if they are moved or deleted (LOGURU_WITH_FILEABS).
+#
+config [bool] config.libloguru.fileabs ?= false
