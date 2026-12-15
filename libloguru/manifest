@@ -1,6 +1,6 @@
 : 1
 name: libloguru
-version: 2.2.0-a.0.z
+version: 2.2.0
 language: c++
 project: loguru
 summary: Logging C++ library
