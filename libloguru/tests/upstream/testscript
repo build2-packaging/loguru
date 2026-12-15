@@ -1,0 +1,14 @@
+# The upstream failure tests (ABORT_F, CHECK_*, etc) are not included since
+# they terminate abnormally (abort, signals), which testscript cannot expect.
+
+: default
+:
+$* 2>! &latest_readable.log &everything.log
+
+: test
+:
+$* test 2>!
+
+: callback
+:
+$* callback >! 2>!

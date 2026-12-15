@@ -1,0 +1,20 @@
+# The upstream test uses the printf-style and stream logging APIs and so is
+# only applicable if libloguru is built without fmtlib and with streams.
+#
+import! [metadata, rule_hint=cxx.link] loguru = libloguru%lib{loguru}
+import libs = libloguru%lib{loguru}
+
+./: exe{driver}: include = (!$($loguru: libloguru.fmt) && \
+                           $($loguru: libloguru.streams))
+
+exe{driver}: src/cxx{loguru_test} $libs testscript
+
+# Included by loguru_test.cpp (as ../loguru.cpp) in place of the library
+# implementation.
+#
+exe{driver}: cxx{loguru}: include = adhoc
+
+# The test uses threads.
+#
+if ($cxx.target.system != 'win32-msvc')
+  cxx.libs += -pthread
