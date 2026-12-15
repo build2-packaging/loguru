@@ -1,0 +1,7 @@
+: 1
+name: libloguru
+version: 2.2.0
+language: c++
+project: loguru
+summary: Logging C++ library
+license: Unlicense; The Unlicense (public domain).
