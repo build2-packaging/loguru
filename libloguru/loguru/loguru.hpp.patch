@@ -1,0 +1,33 @@
+--- loguru.hpp.orig	2026-12-14 23:18:41
++++ loguru.hpp	2026-12-15 01:14:21
+@@ -302,7 +302,6 @@
+ 	Text vtextprintf(const char* format, fmt::format_args args);
+ 
+ 	template<typename... Args>
+-	LOGURU_EXPORT
+ 	Text textprintf(LOGURU_FORMAT_STRING_TYPE format, const Args&... args) {
+ 		return vtextprintf(format, fmt::make_format_args(args...));
+ 	}
+@@ -634,14 +633,12 @@
+ 
+ 	// Actual logging function. Use the LOG macro instead of calling this directly.
+ 	template <typename... Args>
+-	LOGURU_EXPORT
+ 	void log(Verbosity verbosity, const char* file, unsigned line, LOGURU_FORMAT_STRING_TYPE format, const Args &... args) {
+ 	    vlog(verbosity, file, line, format, fmt::make_format_args(args...));
+ 	}
+ 
+ 	// Log without any preamble or indentation.
+ 	template <typename... Args>
+-	LOGURU_EXPORT
+ 	void raw_log(Verbosity verbosity, const char* file, unsigned line, LOGURU_FORMAT_STRING_TYPE format, const Args &... args) {
+ 	    raw_vlog(verbosity, file, line, format, fmt::make_format_args(args...));
+ 	}
+@@ -723,7 +720,6 @@
+ 	LOGURU_EXPORT
+ 	LOGURU_NORETURN void vlog_and_abort(int stack_trace_skip, const char* expr, const char* file, unsigned line, LOGURU_FORMAT_STRING_TYPE format, fmt::format_args);
+ 	template <typename... Args>
+-	LOGURU_EXPORT
+ 	LOGURU_NORETURN void log_and_abort(int stack_trace_skip, const char* expr, const char* file, unsigned line, LOGURU_FORMAT_STRING_TYPE format, const Args&... args) {
+ 	    vlog_and_abort(stack_trace_skip, expr, file, line, format, fmt::make_format_args(args...));
+ 	}
