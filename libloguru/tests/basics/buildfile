@@ -1,7 +1,9 @@
+import! [metadata, rule_hint=cxx.link] loguru = libloguru%lib{loguru}
 import libs = libloguru%lib{loguru}
 
 exe{driver}: {hxx ixx txx cxx}{**} $libs testscript{**}
 
-# Opt in to the stream logging API.
+# Opt in to the stream logging API if the support is built in.
 #
-cxx.poptions += -DLOGURU_WITH_STREAMS=1
+if $($loguru: libloguru.streams)
+  cxx.poptions += -DLOGURU_WITH_STREAMS=1
