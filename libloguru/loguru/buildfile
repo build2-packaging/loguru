@@ -31,6 +31,25 @@ if $config.libloguru.fileabs
 if $config.libloguru.fmt
   cxx.poptions += -DLOGURU_USE_FMTLIB=1
 
+# Silence harmless warnings:
+#
+# GCC:
+#
+# - Intentionally bounded copy of the log file path (LOGURU_WITH_FILEABS).
+#
+# MSVC:
+#
+# - C4722: AbortLogger destructor not returning, which is intentional.
+# - C4800: int result of std::isalpha() assigned to bool (VC 14.0,
+#   LOGURU_USE_LOCALE).
+# - C4251: std::ostringstream member of the exported stream logger classes,
+#   harmless since the DLL and its consumers use the same runtime.
+#
+if ($cxx.id == 'gcc')
+  cxx.coptions += -Wno-format-truncation
+elif ($cxx.class == 'msvc')
+  cxx.coptions += /wd4722 /wd4800 /wd4251
+
 # Use upstream's LOGURU_EXPORT hook (empty by default) to export symbols from
 # the DLL: define it as dllexport when compiling the shared library's object
 # files (objs{}) and as dllimport for the shared library's consumers (libs{},

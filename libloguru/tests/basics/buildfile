@@ -7,3 +7,9 @@ exe{driver}: {hxx ixx txx cxx}{**} $libs testscript{**}
 #
 if $($loguru: libloguru.streams)
   cxx.poptions += -DLOGURU_WITH_STREAMS=1
+
+# Silence the warning about the std::ostringstream member of the exported
+# stream logger classes (see the library buildfile for details).
+#
+if ($cxx.class == 'msvc')
+  cxx.coptions += /wd4251

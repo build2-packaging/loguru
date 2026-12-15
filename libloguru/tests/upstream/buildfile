@@ -18,3 +18,14 @@ exe{driver}: cxx{loguru}: include = adhoc
 #
 if ($cxx.target.system != 'win32-msvc')
   cxx.libs += -pthread
+
+# Silence the warning about the use of the POSIX strdup() name.
+#
+if ($cxx.target.system == 'win32-msvc')
+  cxx.poptions += -D_CRT_NONSTDC_NO_WARNINGS
+
+# Silence the warning about the std::ostringstream member of the exported
+# stream logger classes (see the library buildfile for details).
+#
+if ($cxx.class == 'msvc')
+  cxx.coptions += /wd4251
